@@ -137,7 +137,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <section class="scr" id="w">
 <div class="frame">
 <h1>CHI SEI?</h1>
-<p class="sub">Tocca la tua faccia.<br>Solo la tua. Non fare il furbo.</p>
+<p class="sub">Tocca la tua faccia.<br>Solo la tua.</p>
 <div class="grid" id="wGrid"></div>
 </div>
 </section>
@@ -299,7 +299,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 {
 /* ================= DATI ================= */
 const U=['Ale','Chiari','Luci','Lucius','Mati','Meri','Giona','Jeek','Stewe','Tail','Tole','TommyCler'];
-const NAME={TommyCler:'Tommy & Cler',Tail:'Capo Tail'};
+const NAME={TommyCler:'Tommy & Cler',Tail:'Capo Tail',Luci:'Kelly',Lucius:'Luci'};
+const ORDER=['Giona','Chiari','Tole','Luci','TommyCler','Jeek','Mati','Stewe','Ale','Tail','Meri','Lucius']; // ordine di visualizzazione, misto
 const nm=u=>NAME[u]||u;
 const ENC='b0b141996956';
 const target=me=>{const i=U.indexOf(me),v=parseInt(ENC[i],12);return U[((((v-3-i*7)*5)%12)+12)%12]};
@@ -506,7 +507,7 @@ $('iCta').onclick=()=>{SFX.ui();stopJingle();musicOn(.5);const st=store.get();if
 /* ================= CHI SEI ================= */
 let pick=null;
 function who(){go('w');musicOn(.5);
- $('wGrid').innerHTML=U.map(u=>`<button class="card" data-u="${u}"><div class="head">${headHTML(u)}</div><span class="tag">${nm(u)}</span></button>`).join('')}
+ $('wGrid').innerHTML=ORDER.map(u=>`<button class="card" data-u="${u}"><div class="head">${headHTML(u)}</div><span class="tag">${nm(u)}</span></button>`).join('')}
 $('wGrid').onclick=e=>{const b=e.target.closest('.card');if(!b)return;pick=b.dataset.u;SFX.headIn(3);$('cHead').innerHTML=headHTML(pick);$('cName').textContent=nm(pick);$('c').classList.add('on')};
 $('cNo').onclick=()=>{SFX.ui();$('c').classList.remove('on')};
 $('cYes').onclick=()=>{SFX.slap(.5);$('c').classList.remove('on');store.set({me:pick});wheel()};
@@ -517,7 +518,7 @@ let R=null;
 function rSize(){rc.width=innerWidth*DPR;rc.height=innerHeight*DPR}
 function wheel(){
  go('r');rSize();musicOn(.5);
- const me=store.get().me,list=U.filter(u=>u!==me),tg=target(me);
+ const me=store.get().me,list=ORDER.filter(u=>u!==me),tg=target(me);
  $('rTop').classList.add('pre');$('rStop').classList.add('pre');$('rStop').classList.remove('go','hide');
  setDual($('rT1'),'Tocca per fermare<br>la ruota');setDual($('rT2'),'e scopri a chi devi fare il regalo');
  R={list,N:list.length,step:Math.PI*2/list.length,j:list.indexOf(tg),tg,phase:'enter',t0:performance.now(),theta:-Math.PI/2+.4,omega:.8,lastC:null,seed:list.map(()=>({tilt:(Math.random()-.5)*8,sg:Math.random()<.5?-1:1})),jit:list.map(()=>[0,0,0]),jt:0,entered:0,bump:0};
