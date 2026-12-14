@@ -123,14 +123,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 
 <!-- CHI SEI -->
 <style>
-#w{overflow-y:auto;-webkit-overflow-scrolling:touch}
-#w .frame{position:relative;left:auto;transform:none;margin:0 auto;height:auto;min-height:100%;container-type:inline-size;padding:calc(13cqw + env(safe-area-inset-top)) 4cqw calc(10cqw + env(safe-area-inset-bottom))}
-#w h1{color:var(--r);font-size:24cqw;line-height:.8;letter-spacing:-.06em;text-align:center}
-#w .sub{color:var(--r);text-align:center;font-size:4.2cqw;line-height:1.05;text-transform:uppercase;margin:3cqw 0 5cqw;letter-spacing:-.02em}
-#w .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw 2cqw}
-#w .card{display:flex;flex-direction:column;align-items:center;padding:0}
-#w .card .head{width:100%}
-#w .card .tag{font-size:4.2cqw;margin-top:-3cqw;position:relative}
+#w{overflow:hidden}
+#w .frame{display:flex;flex-direction:column;padding:calc(max(3cqh,10px) + env(safe-area-inset-top)) 3cqw calc(2.5cqh + env(safe-area-inset-bottom))}
+#w h1{color:var(--r);font-size:min(21cqw,9.5cqh);line-height:.8;letter-spacing:-.06em;text-align:center;flex:none}
+#w .sub{color:var(--r);text-align:center;font-size:min(4cqw,1.9cqh);line-height:1.05;text-transform:uppercase;margin:min(2.5cqw,1.3cqh) 0 min(3cqw,1.6cqh);letter-spacing:-.02em;flex:none}
+#w .grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:min(1.6cqh,3cqw) 2cqw}
+#w .card{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;min-height:0;height:100%}
+#w .card .head{flex:1 1 0;min-height:0;aspect-ratio:1;height:auto;width:auto;max-width:100%}
+#w .card .tag{flex:none;font-size:min(4cqw,2cqh);margin-top:max(-3cqw,-1.4cqh);position:relative}
 #w .card:active .head{scale:.94}
 #w .card:nth-child(even) .tag{rotate:3deg}
 </style>
@@ -505,7 +505,7 @@ $('iCta').onclick=()=>{SFX.ui();stopJingle();musicOn(.5);const st=store.get();if
 
 /* ================= CHI SEI ================= */
 let pick=null;
-function who(){go('w');$('w').scrollTop=0;musicOn(.5);
+function who(){go('w');musicOn(.5);
  $('wGrid').innerHTML=U.map(u=>`<button class="card" data-u="${u}"><div class="head">${headHTML(u)}</div><span class="tag">${nm(u)}</span></button>`).join('')}
 $('wGrid').onclick=e=>{const b=e.target.closest('.card');if(!b)return;pick=b.dataset.u;SFX.headIn(3);$('cHead').innerHTML=headHTML(pick);$('cName').textContent=nm(pick);$('c').classList.add('on')};
 $('cNo').onclick=()=>{SFX.ui();$('c').classList.remove('on')};
