@@ -187,8 +187,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 
 <!-- RISULTATO -->
 <style>
-#x{overflow-y:auto;-webkit-overflow-scrolling:touch}
-#x .frame{position:relative;left:auto;transform:none;margin:0 auto;height:auto;container-type:inline-size}
+#x{overflow-y:auto;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+#x .hero,#x .b2{scroll-snap-align:start;scroll-snap-stop:always}
+#x .b2{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(6cqw + env(safe-area-inset-top)) 0 calc(6cqw + env(safe-area-inset-bottom))}
+#x .frame{position:relative;left:auto;transform:none;margin:0 auto;height:auto;container-type:inline-size;overflow-x:clip}
 #x .hero{position:relative;isolation:isolate;min-height:100dvh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(10cqw + env(safe-area-inset-top)) 6cqw 8cqw;overflow:visible}
 #x .hero .starw{top:50%;width:160cqw;z-index:-1}
 #x .kick{color:var(--r);margin-top:17cqw;font-size:5cqw;letter-spacing:-.03em;text-transform:uppercase}
@@ -198,16 +200,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #x .ph{font-size:4.1cqw;line-height:1.1;text-transform:uppercase;letter-spacing:-.02em;margin-top:5cqw;max-width:84cqw}
 #x .price{top:calc(3cqw + env(safe-area-inset-top));width:24cqw}#x .price b{font-size:7.2cqw}
 #x .scroll{margin-top:auto;padding-top:6cqw;font-size:3.4cqw;text-transform:uppercase;color:#fff;opacity:.9}
-#x .cd{padding:10cqw 6cqw 4cqw;text-align:center;color:var(--r)}
+#x .cd{padding:0 6cqw;text-align:center;color:var(--r);width:100%}
 #x .cd h3{font-size:9cqw;line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
 #x .cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw;margin:6cqw 0 3cqw}
 #x .cells div{display:flex;flex-direction:column;align-items:center}
 #x .cells b{font-size:15cqw;line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 #x .cells i{font-style:normal;font-size:3.2cqw;text-transform:uppercase;margin-top:1cqw}
 #x .when{font-size:4cqw;text-transform:uppercase;letter-spacing:-.02em;line-height:1.1}
-#x .end{padding:14cqw 6cqw calc(16cqw + env(safe-area-inset-bottom));text-align:center;color:var(--r);position:relative}
+#x .end{padding:min(12cqw,6dvh) 6cqw 0;text-align:center;color:var(--r);position:relative}
 #x .end em{font-size:13cqw;line-height:.85;letter-spacing:-.05em;font-style:italic;font-weight:700;text-transform:uppercase;display:block}
-#x .end .tondo{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:8cqw;width:30cqw}
+#x .end .tondo{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:min(6cqw,3dvh);width:min(28cqw,15dvh)}
+#x .b2 .cd{margin-top:auto}#x .b2 .pill{margin-top:auto;flex:none}#x .b2 .end{margin-bottom:min(8cqw,4dvh)}
 #x .again{display:block;margin:5cqw auto 0;color:var(--r);font-size:max(14px,3.6cqw);text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;min-height:44px}
 #x .hero > *:not(.starw):not(.price){position:relative}
 #x.in .hero .head{animation:slam .5s cubic-bezier(.2,1.6,.4,1) both, jit .5s steps(1,end) .5s infinite}
@@ -227,15 +230,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <p class="ph" id="xPh"></p>
 <p class="scroll">↓ quanto manca</p>
 </div>
+<div class="b2">
 <div class="cd">
-<h3>Apriamo i regali tra</h3>
+<h3>Manca poco!</h3>
 <div class="cells"><div><b id="cdD">00</b><i>giorni</i></div><div><b id="cdH">00</b><i>ore</i></div><div><b id="cdM">00</b><i>min</i></div><div><b id="cdS">00</b><i>sec</i></div></div>
-<p class="when">Domenica 20 dicembre · ore 22:00<br>Budget massimo 0,01€. Non sforare.</p>
+<p class="when">Domenica 20 dicembre · ore 22:00<br>Puoi anche presentarti senza regalo.<br>Tanto è una pagliacciata.</p>
 </div>
 
 <div class="end">
 <em>Vamos<br>tortino.</em>
 <div class="tondo"><svg viewBox="0 0 100 100"><use href="#tondo" width="100" height="100"/></svg></div>
+</div>
+<button class="pill" id="xIntro">Rivedi l'intro</button>
 </div>
 </div>
 </section>
@@ -630,6 +636,7 @@ function show(){
  C.push([9.6,()=>{$('sBack').classList.add('on');musicOn(.45)}]);
  timeline(t0,C);
 }
+$('xIntro').onclick=()=>{SFX.ui();intro()};
 $('sBack').onclick=()=>{SFX.ui();const st=store.get();if(st.me&&st.done)result(false);else if(st.me)wheel();else who()};
 
 addEventListener('resize',()=>{DPR=Math.min(2,window.devicePixelRatio||1);fxSize();if(cur==='r')rSize()});
