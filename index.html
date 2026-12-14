@@ -96,7 +96,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @keyframes wipe{to{clip-path:inset(0 0 0 0)}}
 .price{position:absolute;right:3cqw;top:calc(3cqh + env(safe-area-inset-top));width:29cqw;aspect-ratio:1;display:grid;place-items:center;rotate:-14deg}
 .price svg{position:absolute;inset:0;width:100%;height:100%}
-.price b{position:relative;color:var(--r);font-size:8.6cqw;letter-spacing:-.06em}
+.price .spk{position:relative;inset:auto;width:48%;height:48%;color:var(--r);rotate:14deg}
+.price .w1{animation:wv 1.2s steps(1,end) infinite}.price .w2{animation:wv 1.2s steps(1,end) -.6s infinite}
+@keyframes wv{0%{opacity:1}50%{opacity:.15}}
 .price.in{animation:spinin .6s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes spinin{0%{scale:0;rotate:-220deg}100%{scale:1;rotate:-14deg}}
 .tondo{position:absolute;width:21cqw;aspect-ratio:1;right:2.5cqw;bottom:calc(13.5cqh + env(safe-area-inset-bottom))}
@@ -109,7 +111,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <section class="scr" id="i">
 <div class="frame"><div class="stage" id="iStage">
 <div class="starw" id="iStar" style="--s:0"><svg viewBox="-100 -100 200 200"><use href="#starP" fill="#FE0000"/></svg></div>
-<div class="price pre" id="iPrice"><svg viewBox="-100 -100 200 200"><use href="#segaP" fill="#fff"/></svg><b>0,01€</b></div>
+<div class="price pre" id="iPrice"><svg viewBox="-100 -100 200 200"><use href="#segaP" fill="#fff"/></svg><svg class="spk" viewBox="0 0 24 24" fill="currentColor" aria-label="Alza il volume"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 <div class="tb">
 <div class="t1 pre" id="iT1">Secret</div>
 <div class="t2" id="iT2"></div>
@@ -198,7 +200,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 #x .toc{font-size:6.4cqw;letter-spacing:-.04em;text-transform:uppercase;margin-top:-1cqw}
 #x .nm{font:900 20cqw/.84 HNC,HN,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin-top:1.5cqw}
 #x .ph{font-size:4.1cqw;line-height:1.1;text-transform:uppercase;letter-spacing:-.02em;margin-top:5cqw;max-width:84cqw}
-#x .price{top:calc(3cqw + env(safe-area-inset-top));width:24cqw}#x .price b{font-size:7.2cqw}
+#x .price{top:calc(3cqw + env(safe-area-inset-top));width:24cqw}
 #x .scroll{margin-top:auto;padding-top:6cqw;font-size:3.4cqw;text-transform:uppercase;color:#fff;opacity:.9}
 #x .cd{padding:0 6cqw;text-align:center;color:var(--r);width:100%}
 #x .cd h3{font-size:9cqw;line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
@@ -222,7 +224,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <div class="frame">
 <div class="hero">
 <div class="starw"><svg viewBox="-100 -100 200 200"><use href="#starP" fill="#FE0000"/></svg></div>
-<div class="price"><svg viewBox="-100 -100 200 200"><use href="#segaP" fill="#fff"/></svg><b>0,01€</b></div>
+<div class="price"><svg viewBox="-100 -100 200 200"><use href="#segaP" fill="#fff"/></svg><svg class="spk" viewBox="0 0 24 24" fill="currentColor" aria-label="Alza il volume"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 <p class="kick"><span class="dual">Il tuo Secret Sbatta</span></p>
 <div class="head" id="xHead"></div>
 <p class="toc" id="xToc">Ti è toccato</p>
